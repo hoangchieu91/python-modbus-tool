@@ -77,6 +77,38 @@ npm run dev
 - Nhấn vào một hàng bất kỳ để xem bảng giải mã chi tiết (Float, Int32, v.v.).
 - Tùy chỉnh khoảng thời gian Polling (Auto-refresh).
 
+### 4. API Chuyên Dụng Cho Thiết Bị (Meter-Specific APIs)
+
+Ngoài việc đọc thanh ghi thô, hệ thống hỗ trợ các API đã được giải mã sẵn cho các dòng thiết bị cụ thể.
+
+#### Đồng hồ nước MX39-34CR
+Endpoint này tự động kết nối (mặc định Even Parity), đọc lưu lượng tức thời, tổng lưu lượng và giải mã trạng thái lỗi.
+
+**Yêu cầu (POST):**
+- URL: `http://localhost:8000/api/read/mx39-34cr`
+- Body:
+```json
+{
+  "config": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 9600
+  },
+  "slave_id": 1
+}
+```
+
+**Phản hồi:**
+```json
+{
+  "success": true,
+  "data": {
+    "instant_flow": 1234,
+    "total_flow": 567890,
+    "error_status": "Normal"
+  }
+}
+```
+
 ---
 
 ## Lưu ý quan trọng
